@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { Container, Row, Col, Card, Form, Button, Alert } from 'react-bootstrap';
 import { useAuth } from '../context/AuthContext';
 import LogoInstitucional from '../components/ui/LogoInstitucional';
+import { Eye, EyeSlash } from 'react-bootstrap-icons';
 
 function Login() {
   const navigate = useNavigate();
@@ -11,6 +12,7 @@ function Login() {
   const [form, setForm] = useState({ correo: '', password: '' });
   const [error, setError] = useState('');
   const [enviando, setEnviando] = useState(false);
+  const [mostrarPassword, setMostrarPassword] = useState(false);
 
   const onChange = (e) => {
     setForm({ ...form, [e.target.name]: e.target.value });
@@ -75,17 +77,29 @@ function Login() {
                 </Form.Group>
 
                 <Form.Group className="mb-4">
-                  <Form.Label className="fw-semibold small">Contraseña</Form.Label>
-                  <Form.Control
-                    type="password"
-                    name="password"
-                    placeholder="••••••••"
-                    value={form.password}
-                    onChange={onChange}
-                    required
-                    autoComplete="current-password"
-                  />
-                </Form.Group>
+  <Form.Label className="fw-semibold small">Contraseña</Form.Label>
+  <div className="position-relative">
+    <Form.Control
+      type={mostrarPassword ? 'text' : 'password'}
+      name="password"
+      placeholder="••••••••"
+      value={form.password}
+      onChange={onChange}
+      required
+      autoComplete="current-password"
+      style={{ paddingRight: '2.75rem' }}
+    />
+    <button
+      type="button"
+      onClick={() => setMostrarPassword((v) => !v)}
+      aria-label={mostrarPassword ? 'Ocultar contraseña' : 'Mostrar contraseña'}
+      title={mostrarPassword ? 'Ocultar contraseña' : 'Mostrar contraseña'}
+      className="btn-toggle-password"
+    >
+      {mostrarPassword ? <EyeSlash size={18} /> : <Eye size={18} />}
+    </button>
+  </div>
+</Form.Group>
 
                 <Button
                   type="submit"

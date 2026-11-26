@@ -227,3 +227,28 @@ body {
 .badge-promedio .bi {
   color: var(--amarillo-primario) !important;
 }
+
+.btn-toggle-password {
+  position: absolute;
+  top: 50%;
+  right: 0.75rem;
+  transform: translateY(-50%);
+  background: transparent;
+  border: none;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #6c757d;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.btn-toggle-password:hover {
+  color: #0d6efd; /* o tu variable de azul institucional */
+}
+
+.btn-toggle-password:focus {
+  outline: none;
+  color: #0d6efd;
+}
