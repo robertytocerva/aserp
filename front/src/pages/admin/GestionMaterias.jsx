@@ -422,7 +422,11 @@ function GestionMaterias() {
       >
         <Modal.Header closeButton>
           <Modal.Title className="fw-bold text-azul">
-            {modalMateria.editando ? '<i className="bi bi-pencil"></i> Editar materia' : '<i className="bi bi-plus-circle me-1"></i> Nueva materia'}
+            {modalMateria.editando ? (
+              <><i className="bi bi-pencil me-2"></i> Editar materia</>
+            ) : (
+              <><i className="bi bi-plus-circle me-2"></i> Nueva materia</>
+            )}
           </Modal.Title>
         </Modal.Header>
         <Form onSubmit={guardarMateria}>
