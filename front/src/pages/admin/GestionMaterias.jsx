@@ -121,10 +121,10 @@ function GestionMaterias() {
 
       if (modalMateria.editando) {
         await adminApi.actualizarMateria(modalMateria.editando.idMateria, payload);
-        setExito('<i className="bi bi-check-circle me-1"></i> Materia actualizada correctamente.');
+        setExito('Materia actualizada correctamente.');
       } else {
         await adminApi.crearMateria(payload);
-        setExito('<i className="bi bi-check-circle me-1"></i> Materia creada correctamente.');
+        setExito('Materia creada correctamente.');
       }
       setModalMateria({ show: false, editando: null });
       cargar();
@@ -167,10 +167,10 @@ function GestionMaterias() {
 
       if (modalCarrera.editando) {
         await adminApi.actualizarCarrera(modalCarrera.editando.idCarrera, payload);
-        setExito('<i className="bi bi-check-circle me-1"></i> Carrera actualizada correctamente.');
+        setExito('Carrera actualizada correctamente.');
       } else {
         await adminApi.crearCarrera(payload);
-        setExito('<i className="bi bi-check-circle me-1"></i> Carrera creada correctamente.');
+        setExito('Carrera creada correctamente.');
       }
       setModalCarrera({ show: false, editando: null });
       cargar();
@@ -246,7 +246,7 @@ function GestionMaterias() {
       )}
       {exito && (
         <Alert variant="success" dismissible onClose={() => setExito('')}>
-          {exito}
+          <i className="bi bi-check-circle me-2"></i> {exito}
         </Alert>
       )}
 
@@ -652,7 +652,9 @@ function GestionMaterias() {
         onHide={() => setModalEliminar({ show: false, tipo: null, item: null })}
       >
         <Modal.Header closeButton>
-          <Modal.Title className="fw-bold text-danger"><i className="bi bi-trash"></i> Confirmar eliminación</Modal.Title>
+          <Modal.Title className="fw-bold text-danger">
+            <i className="bi bi-trash me-2"></i> Confirmar eliminación
+          </Modal.Title>
         </Modal.Header>
         <Modal.Body>
           <p>
