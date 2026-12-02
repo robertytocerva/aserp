@@ -579,7 +579,11 @@ function GestionMaterias() {
       >
         <Modal.Header closeButton>
           <Modal.Title className="fw-bold text-azul">
-            {modalCarrera.editando ? '<i className="bi bi-pencil"></i> Editar carrera' : '<i className="bi bi-plus-circle"></i> Nueva carrera'}
+            {modalCarrera.editando ? (
+              <><i className="bi bi-pencil me-2"></i> Editar carrera</>
+            ) : (
+              <><i className="bi bi-plus-circle me-2"></i> Nueva carrera</>
+            )}
           </Modal.Title>
         </Modal.Header>
         <Form onSubmit={guardarCarrera}>
