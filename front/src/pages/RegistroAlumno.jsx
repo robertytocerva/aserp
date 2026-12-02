@@ -5,6 +5,7 @@ import { carrerasApi } from '../api/carrerasApi';
 import { alumnosApi } from '../api/alumnosApi';
 import { useAuth } from '../context/AuthContext';
 import LoadingSpinner from '../components/ui/LoadingSpinner';
+import { Eye, EyeSlash } from 'react-bootstrap-icons';
 
 const FORM_INICIAL = {
   matricula: '',
@@ -29,6 +30,8 @@ function RegistroAlumno() {
   const [errores, setErrores] = useState({});
   const [errorGeneral, setErrorGeneral] = useState('');
   const [enviando, setEnviando] = useState(false);
+    const [mostrarPassword, setMostrarPassword] = useState(false);
+  const [mostrarConfirmar, setMostrarConfirmar] = useState(false);
 
   useEffect(() => {
   const cargar = async () => {
@@ -281,34 +284,58 @@ function RegistroAlumno() {
                   <Row>
                     <Col md={6}>
                       <Form.Group className="mb-3">
-                        <Form.Label className="fw-semibold small">Contraseña *</Form.Label>
-                        <Form.Control
-                          type="password"
-                          name="password"
-                          value={form.password}
-                          onChange={onChange}
-                          isInvalid={!!errores.password}
-                          placeholder="Mínimo 6 caracteres"
-                        />
-                        <Form.Control.Feedback type="invalid">
-                          {errores.password}
-                        </Form.Control.Feedback>
-                      </Form.Group>
+  <Form.Label className="fw-semibold small">Contraseña *</Form.Label>
+  <div className="position-relative">
+    <Form.Control
+      type={mostrarPassword ? 'text' : 'password'}
+      name="password"
+      value={form.password}
+      onChange={onChange}
+      isInvalid={!!errores.password}
+      placeholder="Mínimo 6 caracteres"
+      style={{ paddingRight: '2.75rem' }}
+    />
+    <button
+      type="button"
+      onClick={() => setMostrarPassword((v) => !v)}
+      aria-label={mostrarPassword ? 'Ocultar contraseña' : 'Mostrar contraseña'}
+      title={mostrarPassword ? 'Ocultar contraseña' : 'Mostrar contraseña'}
+      className="btn-toggle-password"
+    >
+      {mostrarPassword ? <EyeSlash size={18} /> : <Eye size={18} />}
+    </button>
+    <Form.Control.Feedback type="invalid">
+      {errores.password}
+    </Form.Control.Feedback>
+  </div>
+</Form.Group>
                     </Col>
                     <Col md={6}>
                       <Form.Group className="mb-3">
-                        <Form.Label className="fw-semibold small">Confirmar contraseña *</Form.Label>
-                        <Form.Control
-                          type="password"
-                          name="confirmarPassword"
-                          value={form.confirmarPassword}
-                          onChange={onChange}
-                          isInvalid={!!errores.confirmarPassword}
-                        />
-                        <Form.Control.Feedback type="invalid">
-                          {errores.confirmarPassword}
-                        </Form.Control.Feedback>
-                      </Form.Group>
+  <Form.Label className="fw-semibold small">Confirmar contraseña *</Form.Label>
+  <div className="position-relative">
+    <Form.Control
+      type={mostrarConfirmar ? 'text' : 'password'}
+      name="confirmarPassword"
+      value={form.confirmarPassword}
+      onChange={onChange}
+      isInvalid={!!errores.confirmarPassword}
+      style={{ paddingRight: '2.75rem' }}
+    />
+    <button
+      type="button"
+      onClick={() => setMostrarConfirmar((v) => !v)}
+      aria-label={mostrarConfirmar ? 'Ocultar contraseña' : 'Mostrar contraseña'}
+      title={mostrarConfirmar ? 'Ocultar contraseña' : 'Mostrar contraseña'}
+      className="btn-toggle-password"
+    >
+      {mostrarConfirmar ? <EyeSlash size={18} /> : <Eye size={18} />}
+    </button>
+    <Form.Control.Feedback type="invalid">
+      {errores.confirmarPassword}
+    </Form.Control.Feedback>
+  </div>
+</Form.Group>
                     </Col>
                   </Row>
 
